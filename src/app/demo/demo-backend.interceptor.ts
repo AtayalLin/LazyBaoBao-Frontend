@@ -99,9 +99,12 @@ function monthlyRow(offset: number) {
   return { reportDate: monthKey(offset), branchName: DEMO_BRANCH.branch, regionsName: DEMO_REGION.country, totalAmount, totalCost: Math.round(totalAmount * 0.42) };
 }
 
+/** 商品圖片：public/assets 內的既有照片，依 <base href> 組成完整網址（後台的 toImg 只接受 / 或 http 開頭） */
+const productImage = (file: string) => new URL(`assets/${file}`, document.baseURI).href;
+
 const menuItems = () => DEMO_PRODUCTS.map((p) => ({
   productId: p.id, name: p.name, basePrice: p.basePrice, stockQuantity: 30,
-  category: p.category, style: p.style, description: p.description, foodImgBase64: '',
+  category: p.category, style: p.style, description: p.description, foodImgBase64: productImage(p.image),
 }));
 const inventory = () => DEMO_PRODUCTS.map((p) => ({
   productId: p.id, productName: p.name, category: p.category, style: p.style,
@@ -109,7 +112,7 @@ const inventory = () => DEMO_PRODUCTS.map((p) => ({
   basePrice: p.basePrice, costPrice: p.costPrice, stockQuantity: 30, maxOrderQuantity: 10, active: true,
 }));
 const productList = () => DEMO_PRODUCTS.map((p) => ({
-  id: p.id, name: p.name, category: p.category, style: p.style, description: p.description, active: true, foodImgBase64: '',
+  id: p.id, name: p.name, category: p.category, style: p.style, description: p.description, active: true, foodImgBase64: productImage(p.image),
 }));
 const sales = () => DEMO_PRODUCTS.slice(0, 5).map((p, i) => ({ productName: p.name, totalQuantity: 320 - i * 45 }));
 
