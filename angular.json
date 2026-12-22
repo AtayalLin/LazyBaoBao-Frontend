@@ -60,6 +60,15 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "pages": {
+              "baseHref": "/LazyBaoBao-Frontend/",
+              "fileReplacements": [
+                {
+                  "replace": "src/app/demo/demo-mode.ts",
+                  "with": "src/app/demo/demo-mode.pages.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
