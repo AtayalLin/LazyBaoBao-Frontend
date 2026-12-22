@@ -1,0 +1,40 @@
+# 線上展示部署：push 到 main 時以 pages 設定建置（內含瀏覽器內示範後端），發佈到 GitHub Pages
+name: Deploy Demo to GitHub Pages
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install and build
+        run: |
+          npm ci
+          npx ng build --configuration production,pages
+          # 404.html 與 index.html 相同：重新整理子頁面時由 Angular 路由接手
+          cp dist/global_meals/browser/index.html dist/global_meals/browser/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/global_meals/browser
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

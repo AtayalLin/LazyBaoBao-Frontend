@@ -27,3 +27,8 @@
 
 <!-- Angular 路由出口：根據當前網址自動渲染對應的頁面元件 -->
 <router-outlet />
+
+<!-- 線上展示版的示範身分面板：本機開發不顯示 -->
+@if (isDemo) {
+  <app-demo-banner />
+}

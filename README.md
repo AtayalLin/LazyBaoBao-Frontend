@@ -3,6 +3,11 @@
 > Angular 19 + TypeScript 餐飲點餐與營運管理系統  
 > 涵蓋客戶點餐、員工 POS、分店管理與老闆管理後台。
 
+**🔗 線上 Demo：** https://atayallin.github.io/LazyBaoBao-Frontend/
+
+> 線上版不需要後端：瀏覽器內的示範後端（`src/app/demo/`）提供 9 項商品、今日 5 張訂單與近 6 個月報表。畫面右下角的「示範身分」可直接以**客戶點餐**、**POS 店員**或**老闆後台**進入，不用帳密。資料只存在你的瀏覽器。
+> 示範後端只在 `ng build --configuration production,pages` 時啟用；本機 `npm start` 仍透過 proxy 連線 Spring Boot 後端。
+
 ![LazyBaoBao Logo](public/assets/Logo.png)
 
 ---

@@ -25,18 +25,25 @@ import { LoadingService } from './shared/loading.service';
 import { StaffLoadingComponent } from './shared/staff-loading/staff-loading.component';
 import { CustomerLoadingComponent } from './shared/customer-loading/customer-loading.component';
 
+/* 線上展示用的身分切換面板（只在 GitHub Pages 版本顯示） */
+import { DemoBannerComponent } from './demo/demo-banner.component';
+import { DEMO_MODE } from './demo/demo-mode';
+
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
     RouterOutlet,
     StaffLoadingComponent,
-    CustomerLoadingComponent
+    CustomerLoadingComponent,
+    DemoBannerComponent
   ],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnInit {
+  /* 線上展示模式：true 時顯示右下角的示範身分面板 */
+  readonly isDemo = DEMO_MODE;
 
   title = 'global_meals';
 
