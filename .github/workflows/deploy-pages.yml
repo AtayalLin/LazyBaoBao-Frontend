@@ -24,6 +24,9 @@ jobs:
         run: |
           npm ci
           npx ng build --configuration production,pages
+          # 原始碼用根目錄路徑 /assets/...；Pages 網址在 /LazyBaoBao-Frontend/ 底下，只在這份建置產物裡補上前綴
+          find dist/global_meals/browser -type f \( -name '*.js' -o -name '*.css' -o -name '*.html' \) \
+            -exec sed -i -E "s#([\"'(\`])/assets/#\1/LazyBaoBao-Frontend/assets/#g" {} +
           # 404.html 與 index.html 相同：重新整理子頁面時由 Angular 路由接手
           cp dist/global_meals/browser/index.html dist/global_meals/browser/404.html
       - uses: actions/upload-pages-artifact@v3
