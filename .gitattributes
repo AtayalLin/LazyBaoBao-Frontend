@@ -1,0 +1,6 @@
+# GitHub 語言統計（Linguist）設定：只影響 repo 頁面的語言標籤，不影響建置與執行
+# prototypes/ 是開發前的靜態畫面原型，標為文件，不計入程式語言
+prototypes/** linguist-documentation
+# Angular 元件的模板（.html）與樣式（.scss）隨 TypeScript 元件一起存在，不單獨計入語言比例，讓主要語言顯示為 TypeScript
+src/**/*.html linguist-detectable=false
+src/**/*.scss linguist-detectable=false
